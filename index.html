@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio — Marcos Caselato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background-color: #e5ebf3;
+      color: #1d2430;
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cachoeira de controles no fundo */
+    .fundo-controles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .controle-queda {
+      position: absolute;
+      top: -80px;
+      will-change: transform;
+      animation-name: cair;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .controle-icone {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation-name: balancar;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    @keyframes cair {
+      0% {
+        transform: translateY(-90px);
+      }
+      100% {
+        transform: translateY(115vh);
+      }
+    }
+
+    @keyframes balancar {
+      0% {
+        transform: translateX(-14px) rotate(-14deg);
+      }
+      100% {
+        transform: translateX(14px) rotate(14deg);
+      }
+    }
+
+    /* Garante que o conteúdo fique sempre acima dos controles */
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Topo */
+    header {
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d5dfeb;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .marca {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #162a45;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #465468;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: #1e3a5f;
+      border-bottom-color: #c96f1d;
+    }
+
+    /* Abertura e Sobre mim */
+    .intro {
+      padding: 46px 0 28px;
+    }
+
+    .intro-sub {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 8px;
+    }
+
+    .intro h1 {
+      font-size: 2.25rem;
+      color: #142236;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .sobre-mim-topo {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d5dfeb;
+      border-left: 4px solid #1e3a5f;
+      border-radius: 12px;
+      padding: 26px 30px;
+      box-shadow: 0 8px 24px rgba(22, 42, 69, 0.05);
+    }
+
+    .sobre-mim-topo h2 {
+      font-size: 1.2rem;
+      color: #162a45;
+      margin-bottom: 10px;
+    }
+
+    .sobre-mim-topo p {
+      color: #364254;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .sobre-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sobre-lista li {
+      font-size: 0.95rem;
+      color: #1d2430;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .sobre-lista li strong {
+      color: #162a45;
+    }
+
+    .sobre-lista li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #c96f1d;
+      font-weight: 700;
+    }
+
+    /* Lista dos 5 cards empilhados */
+    .lista-secoes {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      padding-bottom: 70px;
+    }
+
+    .bloco {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid #d5dfeb;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(22, 42, 69, 0.06);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .bloco:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(22, 42, 69, 0.09);
+    }
+
+    .bloco-cabecalho {
+      padding: 20px 28px;
+      border-bottom: 1px solid #e6ecf4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: #fbfcfe;
+    }
+
+    .bloco-cabecalho h2 {
+      font-size: 1.32rem;
+      color: #162a45;
+      letter-spacing: -0.015em;
+    }
+
+    .etiqueta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      background-color: #eaf0f8;
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+
+    /* Corpo dos projetos */
+    .projeto-corpo {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      padding: 28px;
+      align-items: start;
+    }
+
+    .projeto-imagem {
+      width: 100%;
+      background-color: #f3f6fa;
+      border: 1px solid #dce4ef;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .projeto-imagem img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .projeto-texto h3 {
+      font-size: 1.08rem;
+      color: #162a45;
+      margin-bottom: 10px;
+    }
+
+    .projeto-texto p {
+      color: #425064;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .detalhes-lista {
+      list-style: none;
+      margin: 14px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .detalhes-lista li {
+      font-size: 0.93rem;
+      color: #344154;
+      padding-left: 15px;
+      position: relative;
+    }
+
+    .detalhes-lista li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #c96f1d;
+      font-weight: 700;
+    }
+
+    /* Capa do Álbum: 6 elementos + 5 faixas */
+    .album-elementos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .elemento-item {
+      background-color: #f5f8fc;
+      border: 1px solid #dfe7f2;
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+
+    .elemento-item strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #1e3a5f;
+      margin-bottom: 3px;
+    }
+
+    .elemento-item span {
+      font-size: 0.91rem;
+      color: #1d2430;
+    }
+
+    .album-faixas {
+      border-top: 1px solid #e6ecf4;
+      padding: 24px 28px 28px;
+      background-color: #f8fafd;
+    }
+
+    .album-faixas h3 {
+      font-size: 1.04rem;
+      color: #162a45;
+      margin-bottom: 14px;
+    }
+
+    .lista-faixas {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .lista-faixas li {
+      display: grid;
+      grid-template-columns: 82px 125px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      background-color: #ffffff;
+      border: 1px solid #dfe7f2;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .lista-faixas li:hover {
+      border-color: #b7c8de;
+    }
+
+    .faixa-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: #c96f1d;
+      font-size: 0.8rem;
+    }
+
+    .faixa-tipo {
+      font-weight: 600;
+      color: #162a45;
+    }
+
+    .faixa-desc {
+      color: #465468;
+    }
+
+    /* Card 2: Dashboard Quem Sou Eu */
+    .dashboard-corpo {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dash-topo-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dash-topo-info h3 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #162a45;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .dash-topo-info p {
+      font-size: 0.94rem;
+      color: #4a596e;
+      margin-top: 4px;
+    }
+
+    .dash-curso-badge {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4a596e;
+      line-height: 1.5;
+    }
+
+    .dash-metricas {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metrica-box {
+      background-color: #f5f8fc;
+      border: 1px solid #dfe7f2;
+      border-radius: 10px;
+      padding: 18px 16px;
+    }
+
+    .metrica-valor {
+      display: block;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metrica-desc {
+      font-size: 0.88rem;
+      color: #4a596e;
+      line-height: 1.35;
+    }
+
+    .dash-colunas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .dash-painel {
+      background-color: #f5f8fc;
+      border: 1px solid #dfe7f2;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .dash-painel h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #c96f1d;
+      margin-bottom: 14px;
+    }
+
+    .perfil-linhas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .perfil-item {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.93rem;
+    }
+
+    .perfil-chave {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #637388;
+      text-transform: uppercase;
+    }
+
+    .perfil-dado {
+      color: #162a45;
+      font-weight: 500;
+    }
+
+    .gostos-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gosto-pill {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .gostos-frase {
+      font-size: 0.92rem;
+      color: #3c4a5e;
+    }
+
+    .gostos-frase strong {
+      color: #1e3a5f;
+    }
+
+    /* Botões */
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-principal {
+      background-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    .btn-principal:hover {
+      background-color: #152b47;
+    }
+
+    .btn-secundario {
+      background-color: #f0f4f9;
+      color: #1d2430;
+      border: 1px solid #cbd7e6;
+    }
+
+    .btn-secundario:hover {
+      background-color: #e3ebf5;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid #d5dfeb;
+      padding: 26px 0;
+      text-align: center;
+      color: #5a687c;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #1e3a5f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsivo */
+    @media (max-width: 820px) {
+      .projeto-corpo,
+      .album-elementos,
+      .dash-colunas {
+        grid-template-columns: 1fr;
+      }
+
+      .dash-metricas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dash-curso-badge {
+        text-align: left;
+      }
+
+      .lista-faixas li {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .topo {
+        flex-direction: column;
+        height: auto;
+        padding: 14px 0;
+        gap: 10px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .intro h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .controle-queda,
+      .controle-icone {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fundo decorado com controles caindo em cachoeira -->
+  <div class="fundo-controles" id="fundoControles" aria-hidden="true"></div>
+
+  <header>
+    <div class="container topo">
+      <a href="#" class="marca">Marcos Caselato</a>
+      <nav>
+        <a href="#sobre-mim">Sobre Mim</a>
+        <a href="#album">1. Álbum</a>
+        <a href="#dashboard">2. Dashboard</a>
+        <a href="#mundo-senai">3. Mundo SENAI</a>
+        <a href="#johari">4. Johari</a>
+        <a href="#arvore">5. Árvore</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <span class="intro-sub">Técnico em Informática para Internet • SESI / SENAI</span>
+      <h1>Portfólio de Marcos Antonio Caselato</h1>
+
+      <div id="sobre-mim" class="sobre-mim-topo">
+        <h2>Sobre mim</h2>
+        <p>
+          Sou uma pessoa que passa a maior parte do tempo jogando, muitas vezes sozinho ou com meus amigos conheci muitos deles no SESI, na escola em que sempre estudei. Namoro uma menina que conheci aqui no SESI e amo muito ela. Escolhi o Ômega pois é na área que amo: a computação. Até hoje foi uma escolha da qual não me arrependo nem um pouco e, com isso, tenho ótimos instrutores com quem posso aprender.
+        </p>
+        <ul class="sobre-lista">
+          <li><strong>Formação atual:</strong> Técnico de Informática para a Internet (Turma Ômega — SESI/SENAI)</li>
+          <li><strong>Paixão pela área:</strong> Programação, lógica, montagem e manutenção de hardware</li>
+          <li><strong>No tempo livre:</strong> Jogos no PC, sozinho ou em call com os amigos do SESI</li>
+          <li><strong>Meta para o futuro:</strong> Trabalhar com tecnologia e conquistar meu sossego bem de vida</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="lista-secoes">
+
+      <!-- CARD 1: CAPA DO ÁLBUM -->
+      <article id="album" class="bloco">
+        <div class="bloco-cabecalho">
+          <h2>1. Capa do Meu Álbum</h2>
+          <span class="etiqueta">Identidade & Expressão</span>
+        </div>
+
+        <div class="projeto-corpo">
+          <div class="projeto-imagem">
+            <img src="https://raw.githubusercontent.com/Marcoscaselato/capa-do-album/main/capa%20do%20album.jpg" alt="Capa do álbum Entre o Jogo e a Realidade de Marcos Caselato">
+          </div>
+
+          <div class="projeto-texto">
+            <h3>Sobre o projeto</h3>
+            <p>
+              Atividade desenvolvida em sala para resumir em formato de álbum quem eu sou hoje, reunindo os 6 elementos visuais na capa e as 5 faixas que contam um pouco da minha visão de mundo.
+            </p>
+
+            <div class="album-elementos">
+              <div class="elemento-item">
+                <strong>1 · Título do álbum</strong>
+                <span>Entre o Jogo e a Realidade</span>
+              </div>
+              <div class="elemento-item">
+                <strong>2 · Nome artístico</strong>
+                <span>Marcos Caselato</span>
+              </div>
+              <div class="elemento-item">
+                <strong>3 · Imagem central</strong>
+                <span>Notebook com código e lógica</span>
+              </div>
+              <div class="elemento-item">
+                <strong>4 · Paleta de 3 cores</strong>
+                <span>Azul-marinho, Branco e Laranja âmbar</span>
+              </div>
+              <div class="elemento-item">
+                <strong>5 · Fundo</strong>
+                <span>Ambiente de programação e tecnologia</span>
+              </div>
+              <div class="elemento-item">
+                <strong>6 · Selo (inegociável)</strong>
+                <span>Minha paz</span>
+              </div>
+            </div>
+
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/capa-do-album" target="_blank" rel="noopener noreferrer">
+                Ver repositório no GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="album-faixas">
+          <h3>As 5 Faixas do Álbum</h3>
+          <ol class="lista-faixas">
+            <li>
+              <span class="faixa-num">FAIXA 01</span>
+              <span class="faixa-tipo">Uma crença</span>
+              <span class="faixa-desc">Deus — aquilo em que eu acredito mesmo sem precisar de prova.</span>
+            </li>
+            <li>
+              <span class="faixa-num">FAIXA 02</span>
+              <span class="faixa-tipo">Um valor</span>
+              <span class="faixa-desc">Reciprocidade — trato as pessoas exatamente da forma como elas me tratam.</span>
+            </li>
+            <li>
+              <span class="faixa-num">FAIXA 03</span>
+              <span class="faixa-tipo">Um talento</span>
+              <span class="faixa-desc">Jogar jogos e aprender coisas novas rápido, com facilidade na prática.</span>
+            </li>
+            <li>
+              <span class="faixa-num">FAIXA 04</span>
+              <span class="faixa-tipo">Um medo</span>
+              <span class="faixa-desc">Sentir-se sozinho.</span>
+            </li>
+            <li>
+              <span class="faixa-num">FAIXA 05</span>
+              <span class="faixa-tipo">Um sonho</span>
+              <span class="faixa-desc">Ter o meu sossego e estar bem de vida.</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- CARD 2: DASHBOARD — QUEM EU SOU -->
+      <section id="dashboard" class="bloco">
+        <div class="bloco-cabecalho">
+          <h2>2. Dashboard — Quem Eu Sou</h2>
+          <span class="etiqueta">Dashboard Pessoal</span>
+        </div>
+
+        <div class="dashboard-corpo">
+          <div class="dash-topo-info">
+            <div>
+              <h3>Quem sou eu</h3>
+              <p>Dashboard pessoal de Marcos Caselato (kiraitsgod) • Varginha, MG</p>
+            </div>
+            <div class="dash-curso-badge">
+              SESI • Técnico de Informática<br>para a Internet • Turma Ômega
+            </div>
+          </div>
+
+          <div class="dash-metricas">
+            <div class="metrica-box">
+              <span class="metrica-valor">15</span>
+              <span class="metrica-desc">anos de idade</span>
+            </div>
+            <div class="metrica-box">
+              <span class="metrica-valor">1 ano</span>
+              <span class="metrica-desc">de namoro</span>
+            </div>
+            <div class="metrica-box">
+              <span class="metrica-valor">12 anos</span>
+              <span class="metrica-desc">estudando no SESI</span>
+            </div>
+            <div class="metrica-box">
+              <span class="metrica-valor">5</span>
+              <span class="metrica-desc">franquias favoritas de jogos</span>
+            </div>
+          </div>
+
+          <div class="dash-colunas">
+            <div class="dash-painel">
+              <h4>Perfil</h4>
+              <div class="perfil-linhas">
+                <div class="perfil-item">
+                  <span class="perfil-chave">Nome</span>
+                  <span class="perfil-dado">Marcos Caselato</span>
+                </div>
+                <div class="perfil-item">
+                  <span class="perfil-chave">Nick</span>
+                  <span class="perfil-dado">kiraitsgod</span>
+                </div>
+                <div class="perfil-item">
+                  <span class="perfil-chave">Cidade</span>
+                  <span class="perfil-dado">Varginha, Minas Gerais</span>
+                </div>
+                <div class="perfil-item">
+                  <span class="perfil-chave">Curso</span>
+                  <span class="perfil-dado">Técnico de Informática para a Internet</span>
+                </div>
+                <div class="perfil-item">
+                  <span class="perfil-chave">Turma</span>
+                  <span class="perfil-dado">Ômega, no SESI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-painel">
+              <h4>Do que eu gosto</h4>
+              <div class="gostos-tags">
+                <span class="gosto-pill">God of War</span>
+                <span class="gosto-pill">Need for Speed</span>
+                <span class="gosto-pill">Mortal Kombat</span>
+                <span class="gosto-pill">GTA San Andreas</span>
+                <span class="gosto-pill">GTA V</span>
+                <span class="gosto-pill">Programação</span>
+                <span class="gosto-pill">Hardware</span>
+              </div>
+              <p class="gostos-frase">
+                Passo a maior parte do tempo no <strong>PC</strong> jogando sozinho ou com meus amigos, e mergulhando em tudo o que envolve programação e hardware.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 3: MUNDO SENAI 2026 -->
+      <article id="mundo-senai" class="bloco">
+        <div class="bloco-cabecalho">
+          <h2>3. Lógica de Programação — Mundo SENAI 2026</h2>
+          <span class="etiqueta">Projeto em Equipe</span>
+        </div>
+
+        <div class="projeto-corpo">
+          <div class="projeto-imagem">
+            <img src="https://raw.githubusercontent.com/Marcoscaselato/Mundo-senai-2026/main/cheflogico.PNG" alt="Tela do projeto Chef Lógico - Mundo SENAI 2026">
+          </div>
+
+          <div class="projeto-texto">
+            <h3>Apresentação interativa na web</h3>
+            <p>
+              Projeto desenvolvido para o evento <strong>Mundo SENAI 2026</strong> em equipe (Gabriel, Gustavo, Henzo, Marcos, Pedro e Rafael, com orientação do instrutor Iago Teixeira). A ideia foi transformar a teoria de Lógica de Programação em uma experiência visual usando a analogia de uma receita de bolo.
+            </p>
+            <ul class="detalhes-lista">
+              <li><strong>Algoritmos e Fluxograma:</strong> geração passo a passo com tomada de decisão.</li>
+              <li><strong>Variáveis e Tipos de Dados:</strong> quiz prático com Texto, Número e Lógico.</li>
+              <li><strong>Estruturas de Controle:</strong> simulador de notas (SE / SENÃO) e loop de vidas (ENQUANTO) com engrenagens animadas.</li>
+              <li><strong>Lógica Universal:</strong> comparação da mesma regra em Python, JavaScript e Java.</li>
+            </ul>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://marcoscaselato.github.io/Mundo-senai-2026/" target="_blank" rel="noopener noreferrer">
+                Abrir Apresentação
+              </a>
+              <a class="btn btn-secundario" href="https://github.com/Marcoscaselato/Mundo-senai-2026" target="_blank" rel="noopener noreferrer">
+                Ver Repositório
+              </a>
+              <a class="btn btn-secundario" href="https://cheflogico.onrender.com" target="_blank" rel="noopener noreferrer">
+                App no Render
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: JANELA DE JOHARI -->
+      <article id="johari" class="bloco">
+        <div class="bloco-cabecalho">
+          <h2>4. Janela de Johari</h2>
+          <span class="etiqueta">Autoconhecimento</span>
+        </div>
+
+        <div class="projeto-corpo">
+          <div class="projeto-imagem">
+            <img src="https://raw.githubusercontent.com/Marcoscaselato/Janela-de-Johari/main/C%C3%B3pia%20de%20Janela%20de%20Johari.png" alt="Tabela da Janela de Johari de Marcos Caselato">
+          </div>
+
+          <div class="projeto-texto">
+            <h3>Mapeamento dos 4 quadrantes</h3>
+            <p>
+              A Janela de Johari, criada por Joseph Luft e Harrington Ingham, ajuda a entender como nos enxergamos e como somos vistos pelas pessoas com quem convivemos. O levantamento feito em 12/11 organizou minhas características nos quatro quadrantes:
+            </p>
+            <ul class="detalhes-lista">
+              <li><strong>Aberto:</strong> alegre, amigável, autêntico, cooperativo, comprometido, responsável, educado, respeitoso, calmo e curioso.</li>
+              <li><strong>Ponto Cego:</strong> disciplinado, inteligente e decidido — qualidades que os outros notam com clareza em mim.</li>
+              <li><strong>Oculto:</strong> reservado, cauteloso, persistente, prático, verdadeiro e trabalhador.</li>
+              <li><strong>Desconhecido:</strong> observador — uma habilidade em constante evolução.</li>
+            </ul>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/Janela-de-Johari" target="_blank" rel="noopener noreferrer">
+                Ver repositório no GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: ÁRVORE DAS PROFISSÕES -->
+      <article id="arvore" class="bloco">
+        <div class="bloco-cabecalho">
+          <h2>5. Árvore das Profissões</h2>
+          <span class="etiqueta">Mundo do Trabalho</span>
+        </div>
+
+        <div class="projeto-corpo">
+          <div class="projeto-imagem">
+            <img src="https://raw.githubusercontent.com/Marcoscaselato/arvore-genealogica/main/arvore.png" alt="Árvore Genealógica e das Profissões da família de Marcos">
+          </div>
+
+          <div class="projeto-texto">
+            <h3>Gerações e profissões da minha família</h3>
+            <p>
+              Pesquisa feita em sala para conhecer de perto a trajetória profissional de cada geração da minha família e entender como o esforço e as áreas de trabalho deles se conectam com o caminho que estou trilhando hoje.
+            </p>
+            <ul class="detalhes-lista">
+              <li><strong>Avós Paternos:</strong> Vô João (Soldador da CBC) e Vó Vilma (Professora de História).</li>
+              <li><strong>Avós Maternos:</strong> Vô Antônio (Banqueiro) e Vó Lídia (Caixa de mercado).</li>
+              <li><strong>Pais:</strong> Pai Carlos (Montador de projetos de caldeira) e Mãe Kely (Vendedora de roupa).</li>
+              <li><strong>Geração Atual:</strong> Marcos (Estudante de Informática para Internet).</li>
+            </ul>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/arvore-genealogica" target="_blank" rel="noopener noreferrer">
+                Ver repositório no GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Marcos Antonio Caselato • <a href="https://github.com/Marcoscaselato" target="_blank" rel="noopener noreferrer">github.com/Marcoscaselato</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Script leve para gerar a cachoeira de controles de forma fluida -->
+  <script>
+    const container = document.getElementById('fundoControles');
+    const quantidade = 22;
+
+    const svgControle = `
+      <svg viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" class="controle-icone">
+        <path d="M18 8H46C53.2 8 58.6 13.8 59.5 21L60.8 31.2C61.3 35.1 58.3 38.5 54.4 38.5C51.6 38.5 49.1 36.8 48 34.2L45.4 28.5H18.6L16 34.2C14.9 36.8 12.4 38.5 9.6 38.5C5.7 38.5 2.7 35.1 3.2 31.2L4.5 21C5.4 13.8 10.8 8 18 8Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M18 15V23M14 19H22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="44" cy="16.5" r="1.8" fill="currentColor"/>
+        <circle cx="48.5" cy="20" r="1.8" fill="currentColor"/>
+        <circle cx="44" cy="23.5" r="1.8" fill="currentColor"/>
+        <circle cx="39.5" cy="20" r="1.8" fill="currentColor"/>
+      </svg>
+    `;
+
+    for (let i = 0; i < quantidade; i++) {
+      const item = document.createElement('div');
+      item.className = 'controle-queda';
+      item.innerHTML = svgControle;
+
+      const tamanho = 28 + Math.random() * 26;
+      const posicaoX = (i / quantidade) * 100 + (Math.random() * 4 - 2);
+      const duracaoQueda = 14 + Math.random() * 14;
+      const atraso = -Math.random() * duracaoQueda;
+      const opacidade = 0.08 + Math.random() * 0.1;
+
+      item.style.width = `${tamanho}px`;
+      item.style.left = `${posicaoX}%`;
+      item.style.animationDuration = `${duracaoQueda}s`;
+      item.style.animationDelay = `${atraso}s`;
+      item.style.color = i % 3 === 0 ? '#c96f1d' : '#1e3a5f';
+      item.style.opacity = opacidade.toFixed(2);
+
+      const icone = item.querySelector('.controle-icone');
+      icone.style.animationDuration = `${3.5 + Math.random() * 3}s`;
+      icone.style.animationDelay = `${-Math.random() * 4}s`;
+
+      container.appendChild(item);
+    }
+  </script>
+
+</body>
+</html>
