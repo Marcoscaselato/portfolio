@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - Marcos Caselato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #f6f7f9;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    /* Topo */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .nome-topo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .menu a:hover {
+      color: #005ca9;
+    }
+
+    /* Apresentação */
+    .apresentacao {
+      padding: 56px 0 40px;
+    }
+
+    .apresentacao h1 {
+      font-size: 2.2rem;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #005ca9;
+      margin-bottom: 14px;
+    }
+
+    .apresentacao p {
+      max-width: 650px;
+      color: #4b5563;
+      font-size: 1rem;
+    }
+
+    /* Seção de Projetos */
+    .secao {
+      padding: 20px 0 56px;
+    }
+
+    .titulo-secao {
+      font-size: 1.45rem;
+      color: #111827;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .grid-projetos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .card-imagem {
+      width: 100%;
+      height: 220px;
+      background-color: #eef1f5;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      display: block;
+    }
+
+    .card-conteudo {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-conteudo h3 {
+      font-size: 1.15rem;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card-conteudo p {
+      font-size: 0.94rem;
+      color: #4b5563;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-principal {
+      background-color: #005ca9;
+      color: #ffffff;
+    }
+
+    .btn-principal:hover {
+      background-color: #004785;
+    }
+
+    .btn-secundario {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-secundario:hover {
+      background-color: #e5e7eb;
+    }
+
+    /* Sobre */
+    .sobre-box {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .sobre-box p {
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .lista-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .lista-tech li {
+      background-color: #f3f4f6;
+      color: #374151;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      padding: 24px 0;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #005ca9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Celular */
+    @media (max-width: 768px) {
+      .grid-projetos {
+        grid-template-columns: 1fr;
+      }
+
+      .apresentacao h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container topo">
+      <a href="#" class="nome-topo">Marcos Caselato</a>
+      <nav class="menu">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://github.com/Marcoscaselato" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="apresentacao">
+      <p class="subtitulo">Técnico em Informática para Internet • SESI / SENAI</p>
+      <h1>Marcos Antonio Caselato</h1>
+      <p>
+        Bem-vindo ao meu portfólio. Aqui estão reunidos os projetos que desenvolvi em sala de aula e a apresentação criada em equipe para o Mundo SENAI 2026.
+      </p>
+    </section>
+
+    <section id="projetos" class="secao">
+      <h2 class="titulo-secao">Projetos</h2>
+
+      <div class="grid-projetos">
+
+        <!-- Card 1: Capa do Álbum -->
+        <article class="card">
+          <div class="card-imagem">
+            <img src="capa-album.jpg" alt="Capa do álbum de Marcos Caselato">
+          </div>
+          <div class="card-conteudo">
+            <h3>Capa do Meu Álbum</h3>
+            <p>
+              Atividade feita em sala para representar quem eu sou hoje, juntando minha identidade visual, cores e referências do curso de Informática para Internet.
+            </p>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/capa-do-album" target="_blank">
+                Ver repositório
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Árvore das Profissões -->
+        <article class="card">
+          <div class="card-imagem">
+            <img src="arvore.png" alt="Árvore das profissões da família de Marcos">
+          </div>
+          <div class="card-conteudo">
+            <h3>Árvore das Profissões</h3>
+            <p>
+              Pesquisa e mapeamento das profissões das gerações da minha família, desde meus avós e pais até a minha trajetória atual como estudante.
+            </p>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/arvore-genealogica" target="_blank">
+                Ver repositório
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Janela de Johari -->
+        <article class="card">
+          <div class="card-imagem">
+            <img src="janela-johari.jpg" alt="Tabela da Janela de Johari">
+          </div>
+          <div class="card-conteudo">
+            <h3>Janela de Johari</h3>
+            <p>
+              Mapeamento de autoconhecimento dividido nos quatro quadrantes (Aberto, Ponto Cego, Oculto e Desconhecido), comparando minha percepção com a dos outros.
+            </p>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://github.com/Marcoscaselato/Janela-de-Johari" target="_blank">
+                Ver repositório
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Mundo SENAI 2026 -->
+        <article class="card">
+          <div class="card-imagem">
+            <img src="mundo-senai.png" alt="Projeto Lógica de Programação Mundo SENAI 2026">
+          </div>
+          <div class="card-conteudo">
+            <h3>Lógica de Programação – Mundo SENAI 2026</h3>
+            <p>
+              Apresentação interativa criada em equipe para explicar algoritmos, variáveis, condicionais e laços de repetição com quiz e simuladores práticos.
+            </p>
+            <div class="botoes">
+              <a class="btn btn-principal" href="https://marcoscaselato.github.io/Mundo-senai-2026/" target="_blank">
+                Abrir site
+              </a>
+              <a class="btn btn-secundario" href="https://github.com/Marcoscaselato/Mundo-senai-2026" target="_blank">
+                Repositório
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="sobre" class="secao">
+      <h2 class="titulo-secao">Sobre mim</h2>
+      <div class="sobre-box">
+        <p>
+          Sou estudante do curso Técnico em Informática para Internet no SESI/SENAI. Gosto de trabalhar na prática, aprender como as coisas funcionam por trás das telas e desenvolver projetos em equipe usando tecnologia web.
+        </p>
+        <ul class="lista-tech">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>Lógica de Programação</li>
+          <li>Git e GitHub</li>
+          <li>VS Code</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Marcos Caselato • <a href="https://github.com/Marcoscaselato" target="_blank">github.com/Marcoscaselato</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
